@@ -6,33 +6,46 @@
         xmlns:local="clr-namespace:ZZZ_PS_Launcher"
         mc:Ignorable="d"
         Closed="OnClosed"
+        Background="Gray"
         WindowStartupLocation="CenterScreen"
-        Title="ZZZ-PS-Starter" Height="450" Width="800" ResizeMode="CanMinimize">
+        Title="ZZZ_PS_Launcher" Height="450" Width="750" ResizeMode="CanMinimize">
+
+    <Window.DataContext>
+        <local:MainWindowVM/>
+    </Window.DataContext>
+    
     <Grid>
-        <Image Source="/content/MainBackground.png" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
-        <Label Name="Label_LaunchProgress" Content="Здесь прогресс запуска" VerticalAlignment="Bottom" HorizontalAlignment="Center" Foreground="White" Background="Black" />
+        <Image Source="{Binding BackgroundPath}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
+        <TextBlock Text="{Binding LaunchStatus, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Foreground="White" Background="Black" />
         <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="305*"/>
-                <RowDefinition Height="65"/>
-                <RowDefinition Height="65"/>
-                <RowDefinition Height="5"/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="550*"/>
-                <ColumnDefinition Width="200"/>
-                <ColumnDefinition Width="10"/>
-            </Grid.ColumnDefinitions>
-            <Button BorderThickness="0" Name="Button_Settings" Click="OpenSettings_Click" HorizontalAlignment="Left" VerticalAlignment="Center"  Width="50" Grid.Row="2" Margin="25,0,0,0" Height="50">
+            <Button BorderThickness="0" Command="{Binding OpenSettingsCommand}" Opacity="0.8" HorizontalAlignment="Left" VerticalAlignment="Bottom"  Width="50" Grid.Row="2" Margin="25" Height="50">
                 <Button.Background>
                     <ImageBrush ImageSource="/content/settings_button.png"/>
                 </Button.Background>
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource ImageButtonStyle}">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.3"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.8" Duration="0:0:0.3"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
             </Button>
-            <Button Name="Button_launch"  Click="Launch_Click" MouseEnter="OnButtonEnter" MouseLeave="OnButtonLeave" Grid.Column="1"   Grid.Row="2" BorderThickness="0" FontWeight="UltraBold" Content="Начать игру" FontSize="18" Padding="30,0,0,0">
-                <Button.Background>
-                    <ImageBrush ImageSource="/content/PlayButton.png"/>
-                </Button.Background>
-            </Button>
+            <Button Style="{StaticResource PlayButtonStyle}" Command="{Binding StartLaunchingCommand}" MouseEnter="OnButtonEnter" MouseLeave="OnButtonLeave" Grid.Column="1" Grid.Row="2" BorderThickness="0" FontWeight="UltraBold" Content="Начать игру" FontSize="18" Width="220" Height="55" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="25"/>
         </Grid>
     </Grid>
 </Window>

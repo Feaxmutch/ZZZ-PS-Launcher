@@ -15,13 +15,14 @@
     <None Remove="content\Icon.ico" />
     <None Remove="content\MainBackground.png" />
     <None Remove="content\PlayButton.png" />
+    <None Remove="content\PlayButton1.png" />
     <None Remove="content\settings_button.png" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="content\Icon.ico" />
-    <Resource Include="content\MainBackground.png" />
     <Resource Include="content\PlayButton.png" />
+    <Resource Include="content\PlayButton1.png" />
     <Resource Include="content\settings_button.png" />
   </ItemGroup>
 
@@ -31,6 +32,22 @@
 
   <ItemGroup>
     <Content Include="content\Icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="LibGit2Sharp" Version="0.32.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Default backgrounds\" />
+    <Folder Include="doc\" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <Content Include="Default backgrounds\**">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
   </ItemGroup>
 
 </Project>

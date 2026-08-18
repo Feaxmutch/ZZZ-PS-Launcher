@@ -1,0 +1,52 @@
+﻿<Window x:Class="ZZZ_PS_Launcher.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZZZ_PS_Launcher"
+        mc:Ignorable="d"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        Closed="OnClosed"
+        Background="#FF2B2B2B"
+        Title="Настройки" Height="120" Width="400" ResizeMode="NoResize">
+    <Window.DataContext>
+        <local:SettingsWindowVM/>
+    </Window.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <Label Content="Текущий профиль запуска:" Foreground="GhostWhite" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+            <ComboBox ItemsSource="{Binding Profiles}" Style="{StaticResource DarkComboBox}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedProfile, Mode=TwoWay}" VerticalAlignment="Top" HorizontalAlignment="Stretch" Grid.Row="1" Height="22" Margin="0,0,5,0"/>
+            <Button Content="Добавить" Style="{StaticResource DarkButton}" Command="{Binding AddProfileCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Top"  FontSize="12" Grid.Row="1" Grid.Column="1" Height="22" Margin="5,0,5,0"/>
+            <Button Content="Удалить" Style="{StaticResource DarkButton}" Command="{Binding DeleteProfileCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Top" FontSize="12" Grid.Row="1" Grid.Column="2" Height="22" Margin="5,0,5,0"/>
+            <Button Content="Изменить" Style="{StaticResource DarkButton}" Command="{Binding EditProfileCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Top"  FontSize="12" Grid.Row="1" Grid.Column="3" Height="22" Margin="5,0,5,0"/>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <Label Content="Путь к фоновому изображению:" Foreground="GhostWhite" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+            <TextBox Text="{Binding BackgroundPath}" Grid.Row="1" Style="{StaticResource DarkTextBox}"/>
+            <Button Command="{Binding BrowseBackgroundPathCommand}" Grid.Row="1" Grid.Column="1" Content="Указать путь" Style="{StaticResource DarkButton}" Margin="5,0,0,0"/>
+        </Grid>
+    </Grid>
+</Window>
