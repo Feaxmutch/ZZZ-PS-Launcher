@@ -117,7 +117,7 @@ namespace ZZZ_PS_Launcher
                 return;
             }
 
-            if (File.Exists(ClientPath))
+            if (File.Exists(ClientPath) == false)
             {
                 MessageBox.Show($"файла по пути {ClientPath} не существует");
                 return;
