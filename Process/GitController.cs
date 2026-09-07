@@ -15,7 +15,7 @@ namespace ZZZ_PS_Launcher
         {
             try
             {
-                if (_repoPath == string.Empty)
+                if (string.IsNullOrWhiteSpace(_repoPath))
                 {
                     return false;
                 }
@@ -37,15 +37,35 @@ namespace ZZZ_PS_Launcher
                 using var repo = new Repository(_repoPath);
                 repo.Reset(ResetMode.Hard, repo.Head.Tip);
 
-                var options = new PullOptions
+                var fetchOptions = new FetchOptions
                 {
-                    FetchOptions = new FetchOptions()
+                    
                 };
+
+                Commands.Fetch(repo, "origin", Array.Empty<string>(), fetchOptions, null);
+                string currentBranchName = repo.Head.FriendlyName;
+                Branch remoteBranch = repo.Branches[$"origin/{currentBranchName}"];
+
+                if (remoteBranch == null)
+                {
+                    throw new InvalidOperationException($"На сервере 'origin' не найдена ветка '{currentBranchName}' для слияния.");
+                }
+
+                if (repo.Head.TrackedBranch == null)
+                {
+                    repo.Branches.Update(repo.Head, b => b.UpstreamBranch = remoteBranch.CanonicalName);
+                }
 
                 var signature = repo.Config.BuildSignature(DateTimeOffset.Now)
                                 ?? new Signature("GitController", "gitcontroller@local", DateTimeOffset.Now);
 
-                Commands.Pull(repo, signature, options);
+                MergeResult mergeResult = repo.Merge(remoteBranch, signature, new MergeOptions());
+
+                if (mergeResult.Status == MergeStatus.Conflicts)
+                {
+                    repo.Reset(ResetMode.Hard, repo.Head.Tip);
+                    throw new InvalidOperationException("Возникли конфликты при слиянии. Изменения были сброшены.");
+                }
             });
         }
 
@@ -54,6 +74,7 @@ namespace ZZZ_PS_Launcher
             await Task.Run(() =>
             {
                 using var repo = new Repository(_repoPath);
+                repo.Reset(ResetMode.Hard, repo.Head.Tip);
                 var options = new FetchOptions()
                 {
                     Prune = true
@@ -68,7 +89,6 @@ namespace ZZZ_PS_Launcher
             await Task.Run(() =>
             {
                 using var repo = new Repository(_repoPath);
-                repo.Reset(ResetMode.Hard, repo.Head.Tip);
                 Branch targetBranch = repo.Branches[branchName];
 
                 if (targetBranch != null)
@@ -111,11 +131,19 @@ namespace ZZZ_PS_Launcher
             }
 
             using var repo = new Repository(_repoPath);
-            var remoteBranches = repo.Branches.Where(b => b.IsRemote).ToList();
+            var remoteBranches = repo.Branches
+                .Where(b => b.IsRemote && !b.FriendlyName.EndsWith("/HEAD"))
+                .ToList();
 
             foreach (var remoteBranch in remoteBranches)
             {
                 string branchName = remoteBranch.FriendlyName.Replace("origin/", "");
+
+                if (string.Equals(branchName, "HEAD", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
                 Branch existingLocalBranch = repo.Branches[branchName];
 
                 if (existingLocalBranch == null)
@@ -123,9 +151,15 @@ namespace ZZZ_PS_Launcher
                     Branch localBranch = repo.CreateBranch(branchName, remoteBranch.Tip);
                     repo.Branches.Update(localBranch, b => b.UpstreamBranch = remoteBranch.CanonicalName);
                 }
+                else if (existingLocalBranch.CanonicalName.StartsWith("refs/heads/") && existingLocalBranch.TrackedBranch == null)
+                {
+                    repo.Branches.Update(existingLocalBranch, b => b.UpstreamBranch = remoteBranch.CanonicalName);
+                }
             }
 
-            return repo.Branches.Where(b => !b.IsRemote).ToList();
+            return repo.Branches
+                .Where(b => !b.IsRemote && b.CanonicalName.StartsWith("refs/heads/"))
+                .ToList();
         }
     }
 }

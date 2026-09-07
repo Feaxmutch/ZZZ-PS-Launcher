@@ -87,6 +87,13 @@ namespace ZZZ_PS_Launcher
             ClientPath = _profile.Patches?.ClientPatch ?? string.Empty;
             var toolsItems = _profile.Patches?.ToolsPath.Select(path => new ToolPathItem(path)) ?? Array.Empty<ToolPathItem>();
             Tools = new ObservableCollection<ToolPathItem>(toolsItems);
+
+            if (ClientPath != string.Empty && _profile.ServerBranch != string.Empty)
+            {
+                _gitController = new(ServerPath);
+                Task.Run(() => _gitController.SetBranch(_profile.ServerBranch)).GetAwaiter().GetResult();
+            }
+
             UpdateComboBox();
         }
 
