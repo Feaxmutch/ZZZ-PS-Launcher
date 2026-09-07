@@ -93,9 +93,9 @@ namespace ZZZ_PS_Launcher
         private void UpdateProfile()
         {
             _profile.Name = Name;
-            ZigArgument = _profile.ZigArgument;
-            ServerPath = _profile.Patches.ServerPatch;
-            ClientPath = _profile.Patches.ClientPatch;
+            _profile.ZigArgument = ZigArgument;
+            _profile.Patches.ServerPatch = ServerPath;
+            _profile.Patches.ClientPatch = ClientPath;
             _profile.Patches.ToolsPath = Tools.Select(item => item.Path).ToList();
             _profile.ServerBranch = SelectedBranch.FriendlyName;
         }
@@ -109,6 +109,7 @@ namespace ZZZ_PS_Launcher
         [RelayCommand]
         private void SaveProfile()
         {
+            UpdateProfile();
             _gitController = new(_profile.Patches.ServerPatch);
 
             if (_gitController.IsRepoExist() == false)
@@ -132,7 +133,6 @@ namespace ZZZ_PS_Launcher
                 }
             }
 
-            UpdateProfile();
             JsonSettingsService.SaveProfile(_profile);
             CloseAction?.Invoke();
         }
