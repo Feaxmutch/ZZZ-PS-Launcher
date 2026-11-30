@@ -12,6 +12,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="content\Git-Icon-Black.png" />
+    <None Remove="content\Git-Icon.png" />
     <None Remove="content\Icon.ico" />
     <None Remove="content\MainBackground.png" />
     <None Remove="content\PlayButton.png" />
@@ -21,6 +23,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="content\Icon.ico" />
+    <Resource Include="content\Git-Icon-Black.png" />
+    <Resource Include="content\Git-Icon.png" />
     <Resource Include="content\PlayButton.png" />
     <Resource Include="content\PlayButton1.png" />
     <Resource Include="content\settings_button.png" />
@@ -37,6 +41,7 @@
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="LibGit2Sharp" Version="0.32.0" />
+    <PackageReference Include="LibGit2Sharp.NativeBinaries" Version="2.0.324" />
   </ItemGroup>
 
   <ItemGroup>

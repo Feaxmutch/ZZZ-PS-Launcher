@@ -29,6 +29,8 @@ namespace ZZZ_PS_Launcher
 
         [ObservableProperty] public partial string BackgroundPath { get; set; } = string.Empty;
 
+        [ObservableProperty] public partial bool IsUseGit { get; set; } = true;
+
         public void SetView(Window view)
         {
             if (_view != null) return;
@@ -133,18 +135,22 @@ namespace ZZZ_PS_Launcher
         {
             if (string.IsNullOrWhiteSpace(folderPath)) return;
             Profile profile = JsonSettingsService.GetCurrentProfile();
-            _gitController = new(profile.Patches.ServerPatch);
-            UpdateStatus("Обновление репозитория");
-            await _gitController.Fetch();
-            await _gitController.Pull();
-
-            Branch branchOnServer = _gitController.GetCurrentBranch();
-            string branchOnProfile = profile.ServerBranch;
-
-            if (branchOnProfile != branchOnServer.FriendlyName)
+            
+            if (IsUseGit)
             {
-                UpdateStatus("Смена ветки");
-                await _gitController.SetBranch(branchOnProfile);
+                _gitController = new(profile.Patches.ServerPatch);
+                UpdateStatus("Обновление репозитория");
+                await _gitController.Fetch();
+                await _gitController.Pull();
+
+                Branch branchOnServer = _gitController.GetCurrentBranch();
+                string branchOnProfile = profile.ServerBranch;
+
+                if (branchOnProfile != branchOnServer.FriendlyName)
+                {
+                    UpdateStatus("Смена ветки");
+                    await _gitController.SetBranch(branchOnProfile);
+                }
             }
 
             UpdateStatus("Запуск сервера");

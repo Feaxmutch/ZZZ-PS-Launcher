@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ZZZ_PS_Launcher"
         mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=local:MainWindowVM, IsDesignTimeCreatable=False}"
         Closed="OnClosed"
         Background="Gray"
         WindowStartupLocation="CenterScreen"
@@ -18,34 +19,22 @@
         <Image Source="{Binding BackgroundPath}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
         <TextBlock Text="{Binding LaunchStatus, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Foreground="White" Background="Black" />
         <Grid>
-            <Button BorderThickness="0" Command="{Binding OpenSettingsCommand}" Opacity="0.8" HorizontalAlignment="Left" VerticalAlignment="Bottom"  Width="50" Grid.Row="2" Margin="25" Height="50">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource SettingsButtonStyle}" BorderThickness="0" Command="{Binding OpenSettingsCommand}" Opacity="0.8" HorizontalAlignment="Left" VerticalAlignment="Bottom"  Width="50" Grid.Row="1" Margin="25" Height="50">
                 <Button.Background>
                     <ImageBrush ImageSource="/content/settings_button.png"/>
                 </Button.Background>
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource ImageButtonStyle}">
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.3"/>
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
-                                <Trigger.ExitActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.8" Duration="0:0:0.3"/>
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.ExitActions>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
             </Button>
-            <Button Style="{StaticResource PlayButtonStyle}" Command="{Binding StartLaunchingCommand}" MouseEnter="OnButtonEnter" MouseLeave="OnButtonLeave" Grid.Column="1" Grid.Row="2" BorderThickness="0" FontWeight="UltraBold" Content="Начать игру" FontSize="18" Width="220" Height="55" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="25"/>
+            <CheckBox IsChecked="{Binding IsUseGit}" Style="{StaticResource ImageToggleCheckBoxStyle}" VerticalAlignment="Center" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="1" Width="50" Height="50"/>
+            <Button Style="{StaticResource PlayButtonStyle}" Command="{Binding StartLaunchingCommand}" MouseEnter="OnButtonEnter" MouseLeave="OnButtonLeave" Grid.Column="2" Grid.Row="1" BorderThickness="0" FontWeight="UltraBold" Content="Начать игру" FontSize="18" Width="220" Height="55" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="25"/>
         </Grid>
     </Grid>
 </Window>
